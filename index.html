@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Oh See Raat Hogyi — A Romantic Surprise</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --pink:#ffb3d1;
+    --soft-pink:#ffdcee;
+    --lavender:#cbb7ff;
+    --beige:#fff5ea;
+    --vintage-paper:#f5e6d7;
+    --text-dark:#1a1a1a;
+  }
+
+  html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Arial; background:linear-gradient(180deg,#fff0f6 0%, #ffeef8 100%);}
+  .app{height:100vh;width:100vw;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .card{width:92vw;max-width:920px;height:86vh;border-radius:18px;box-shadow:0 20px 50px rgba(20,10,30,0.15);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:28px;position:relative;background:linear-gradient(180deg,rgba(255,255,255,0.8),rgba(255,250,252,0.6));backdrop-filter:blur(6px);}
+  .hidden{display:none;}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;}
+  h1{font-family:'Dancing Script',cursive;font-size:40px;margin:0;color:var(--text-dark);text-shadow:0 6px 18px rgba(0,0,0,0.06);}
+  p.lead{font-size:18px;margin:0;color:#333;opacity:0.95;}
+  .btn{background:linear-gradient(90deg,var(--pink),var(--lavender));border:none;color:white;padding:12px 22px;border-radius:999px;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(150,50,100,0.18);transition:transform .18s ease;}
+  .btn:active{transform:translateY(2px) scale(.997);}
+  .page{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:40px;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.2,1);}
+  .page.enter{opacity:1;transform:translateY(0);pointer-events:auto;}
+  .page.exit{opacity:0;transform:translateY(30px);pointer-events:none;}
+  .entry{background:radial-gradient(600px 300px at 10% 10%,rgba(255,200,230,0.45),transparent),radial-gradient(500px 250px at 90% 80%,rgba(200,190,255,0.15),transparent);border:1px solid rgba(255,255,255,0.35);}
+  .entry h1{color:#ff4d88;font-size:44px;letter-spacing:0.6px;}
+  .sky{background:linear-gradient(180deg,#e9f3ff 0%,#d9d8ff 100%);border:1px solid rgba(200,210,255,0.6);}
+  .sky h1{color:#1b2a7a;font-size:34px;}
+  .night{background:linear-gradient(180deg,#f0e6ff 0%,#e6dbff 100%);border:1px solid rgba(140,100,220,0.1);}
+  .night h1{color:#6b2b7f;font-size:34px;}
+  .mirror{background:#000;color:white;border:none;}
+  .mirror .mirror-top{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:center;}
+  .mirror h1{font-family:'Dancing Script';font-size:30px;color:#fff;margin:0;text-shadow:0 4px 12px rgba(0,0,0,0.6);}
+  .mirror video{max-width:80%;max-height:62%;border-radius:12px;transform:scaleX(-1);object-fit:cover;box-shadow:0 18px 40px rgba(0,0,0,0.6);border:3px solid rgba(255,255,255,0.04);}
+  .mirror .mirror-note{margin-top:12px;color:#ddd;font-size:14px;opacity:0.9;}
+  .sad{background:linear-gradient(180deg,#fff7fb 0%,#f8f0ff 100%);border:1px solid rgba(210,190,230,0.5);}
+  .sad h1{color:#6b2b7f;font-size:34px;}
+  .vintage{background:linear-gradient(180deg,rgba(255,250,240,0.9),rgba(245,230,215,0.95));border:1px solid rgba(180,150,120,0.08);overflow:hidden;}
+  .paper{background:var(--vintage-paper);border-radius:12px;width:78%;max-width:700px;min-height:60%;box-shadow:0 16px 40px rgba(20,10,0,0.08);padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;text-align:center;}
+  .paper h2{font-family:'Dancing Script';font-size:48px;margin:10px 0;color:#6b2b7f;}
+  .paper p{font-size:26px;color:#4b2c2c;font-family:'Dancing Script';margin:0;}
+  .flowers{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+  .flower{position:absolute;top:-10vh;font-size:24px;opacity:0.95;animation-name:fall,sway;animation-timing-function:linear,ease-in-out;animation-iteration-count:1,infinite;}
+  @keyframes fall{to{transform:translateY(120vh) rotate(520deg);opacity:0.95;}}
+  @keyframes sway{0%{transform:translateX(0)}50%{transform:translateX(18px)}100%{transform:translateX(0)}}
+  @media(max-width:640px){.card{height:94vh;border-radius:14px;padding:18px;}h1{font-size:28px;}.paper{width:92%;padding:18px;min-height:58%;}.paper h2{font-size:36px;}.paper p{font-size:22px;}.mirror video{max-width:96%;max-height:56%;}}
+  .stars{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;}
+  .star{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.08);filter:blur(.6px);animation:twinkle 4s linear infinite;}
+  @keyframes twinkle{0%,100%{opacity:0.05}50%{opacity:0.55}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="card" id="card">
+
+    <!-- STEP 1 -->
+    <section class="page entry enter" data-step="1">
+      <div class="center">
+        <h1>oh see raat hogyi👀</h1>
+        <p class="lead">lekin chaand kaha hai!! uhh chand kaha hai!...</p>
+        <button class="btn" data-next>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="page sky exit" data-step="2">
+      <div class="center">
+        <h1>ofc chaand ho aasman mai hi hoga :)</h1>
+        <button class="btn" data-next>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="page night exit" data-step="3">
+      <div class="center">
+        <h1>lekin wo arsh ka pyara sa chaand kaha hai👀</h1>
+        <button class="btn" data-next>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="page mirror exit" data-step="4">
+      <div class="mirror-top"><h1>here's my moon mwah.....</h1></div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <video id="webcam" autoplay playsinline muted></video>
+        <div class="mirror-note">(Camera will show here — mirror effect)</div>
+        <button class="btn" data-next>Continue</button>
+      </div>
+      <div class="stars" id="stars"></div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="page sad exit" data-step="5">
+      <div class="center">
+        <h1>but ye chaand kuch mayuus rehta hai👀.... so iske liye ---</h1>
+        <button class="btn" data-next>Continue</button>
+      </div>
+    </section>
+
+    <!-- STEP 6 -->
+    <section class="page vintage exit" data-step="6">
+      <div class="paper" id="paper">
+        <h2>For my moon ✨</h2>
+        <p>So meri pyari si jaaan😭💕.. loveee i know how exhausted your days went subah kaam , school, phir kaam,
+... But here I am for youu alwaysss trying to give a beautiful smile on your beautiful face 
+.. hehe majnu bhai... Soo apne mood ko theek kariye bus wo masti wala mood na kar dena😂😂 
+kabhi dobara dono ka cringeness bigad jaaye😂🤚🏻. Mwah arsh ki jaan ilysm 🤍...
+
+ And here's a kiss from bittuuu😂😂 mmmmmwah😽.. ly soo muchhhhhhhhhhhhh.</p>
+      </div>
+      <div class="flowers" id="flowers"></div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  const steps=[...document.querySelectorAll('.page')];
+  let current=0;
+  function show(i){
+    steps.forEach((s,idx)=>{
+      if(idx===i){s.classList.remove('exit');s.classList.add('enter');}
+      else{s.classList.remove('enter');s.classList.add('exit');}
+    });
+    current=i;
+  }
+  document.querySelectorAll('[data-next]').forEach(btn=>btn.addEventListener('click',()=>{
+    const n=Math.min(current+1,steps.length-1);
+    show(n);
+    if(n===3)startWebcam();
+    if(n===5)startFlowerRain();
+  }));
+  show(0);
+
+  const v=document.getElementById('webcam');
+  async function startWebcam(){
+    if(v.srcObject)return;
+    try{
+      const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+      v.srcObject=s;
+    }catch(e){v.style.display='none';}
+  }
+
+  function startFlowerRain(){
+    const c=document.getElementById('flowers');
+    if(c.dataset.started)return;
+    c.dataset.started='1';
+    const e=['🌸','🌷','🌺','💮','🌻','🥀','🌼','🌹'];
+    for(let i=0;i<40;i++){
+      const f=document.createElement('div');
+      f.className='flower';
+      f.innerText=e[Math.random()*e.length|0];
+      f.style.left=Math.random()*100+'vw';
+      f.style.animationDuration=6+Math.random()*6+'s,'+(2+Math.random()*2)+'s';
+      c.appendChild(f);
+    }
+  }
+})();
+</script>
+</body>
+</html>
+
